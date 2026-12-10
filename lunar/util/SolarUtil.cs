@@ -291,7 +291,12 @@ namespace Lunar.Util
         /// <returns>周数</returns>
         public static int GetWeeksOfMonth(int year, int month, int start)
         {
-            return (int) Math.Ceiling((GetDaysOfMonth(year, month) + Solar.FromYmdHms(year, month, 1).Week - start) * 1D / WEEK.Length);
+            var offset = Solar.FromYmdHms(year, month, 1).Week - start;
+            if (offset < 0)
+            {
+                offset += 7;
+            }
+            return (int) Math.Ceiling((GetDaysOfMonth(year, month) + offset) * 1D / WEEK.Length);
         }
         
         /// <summary>

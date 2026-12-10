@@ -18,10 +18,10 @@
         <PackageIcon>lunar.png</PackageIcon>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <PackageVersion>1.6.9</PackageVersion>
-        <AssemblyVersion>1.6.9</AssemblyVersion>
-        <FileVersion>1.6.9</FileVersion>
-        <PackageReleaseNotes>新增2027年法定假日。</PackageReleaseNotes>
+        <PackageVersion>1.7.0</PackageVersion>
+        <AssemblyVersion>1.7.0</AssemblyVersion>
+        <FileVersion>1.7.0</FileVersion>
+        <PackageReleaseNotes>道歷改为道曆；修复SolarUtil.getWeeksOfMonth月初跨周少算一周的问题；修复2014-10-04和2015-10-04法定假日target的错误。</PackageReleaseNotes>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">

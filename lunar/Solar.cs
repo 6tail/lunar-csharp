@@ -98,6 +98,15 @@ namespace Lunar
                 throw new ArgumentException($"wrong second {second}");
             }
 
+            if (1582 != year || 10 != month)
+            {
+                var days = SolarUtil.GetDaysOfMonth(year, month);
+                if (day > days)
+                {
+                    throw new ArgumentException($"only {days} days in solar year {year} month {month}");
+                }
+            }
+
             Year = year;
             Month = month;
             Day = day;
