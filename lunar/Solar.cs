@@ -177,7 +177,13 @@ namespace Lunar
             if (hour > 23)
             {
                 hour -= 24;
-                day += 1;
+                var solar = FromYmdHms(year, month, day, hour, minute, second).NextDay(1);
+                year = solar.Year;
+                month = solar.Month;
+                day = solar.Day;
+                hour = solar.Hour;
+                minute = solar.Minute;
+                second = solar.Second;
             }
             Year = year;
             Month = month;
@@ -846,6 +852,7 @@ namespace Lunar
                 case 1 when Day == 1:
                 // 劳动节
                 case 5 when Day == 1:
+                case 5 when Year >= 2025 && Day == 2:
                 // 国庆
                 case 10 when Day >= 1 && Day <= 3:
                     return 3;
@@ -853,6 +860,10 @@ namespace Lunar
 
             var lunarMonth = Lunar.Month;
             var lunarDay = Lunar.Day;
+            if (Year >= 2025 && Math.Abs(lunarMonth) == 12 && lunarDay >= 29 && Lunar.Year != Lunar.Next(1).Year)
+            {
+                return 3;
+            }
             switch (lunarMonth)
             {
                 // 春节

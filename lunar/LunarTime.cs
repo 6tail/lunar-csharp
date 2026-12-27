@@ -232,7 +232,15 @@ namespace Lunar
                 var solarYmd = Lunar.Solar.Ymd;
                 var jieQi = Lunar.JieQiTable;
                 // 顺逆
-                var asc = string.Compare(solarYmd, jieQi["冬至"].Ymd, StringComparison.Ordinal) >= 0 && string.Compare(solarYmd, jieQi["夏至"].Ymd, StringComparison.Ordinal) < 0;
+                var asc = false;
+                if (string.Compare(solarYmd, jieQi["冬至"].Ymd, StringComparison.Ordinal) >= 0 && string.Compare(solarYmd, jieQi["夏至"].Ymd, StringComparison.Ordinal) < 0)
+                {
+                    asc = true;
+                }
+                else if (string.Compare(solarYmd, jieQi["DONG_ZHI"].Ymd, StringComparison.Ordinal) >= 0)
+                {
+                    asc = true;
+                }
                 var start = asc ? 7 : 3;
                 var dayZhi = Lunar.DayZhi;
                 if ("子午卯酉".Contains(dayZhi))

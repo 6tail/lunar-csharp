@@ -79,5 +79,18 @@ namespace test
             var yun = eightChar.GetYun(0, 2);
             Assert.Equal("2020-03-21", yun.StartSolar.Ymd);
         }
+
+        [Fact]
+        public void Test7()
+        {
+            var solar = Solar.FromYmdHms(2018, 6, 11, 9, 30);
+            var daYun = solar.Lunar.EightChar.GetYun(0, 2).GetDaYun();
+            Assert.Equal("", daYun[0].GanZhi);
+            Assert.Equal("", daYun[0].Xun);
+            Assert.Equal("", daYun[0].XunKong);
+            Assert.Equal("丁巳", daYun[1].GanZhi);
+            Assert.Equal("甲寅", daYun[1].Xun);
+            Assert.Equal("子丑", daYun[1].XunKong);
+        }
     }
 }

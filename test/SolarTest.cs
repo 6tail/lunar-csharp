@@ -207,5 +207,19 @@ namespace test
             var solar = Solar.FromYmdHms(2023, 8, 31);
             Assert.Equal("2025-08-31", solar.NextYear(2).Ymd);
         }
+
+        [Fact]
+        public void Test27()
+        {
+            Assert.Equal(3, Solar.FromYmdHms(2025, 1, 28).GetSalaryRate());
+            Assert.Equal(3, Solar.FromYmdHms(2026, 2, 16).GetSalaryRate());
+            Assert.Equal(3, Solar.FromYmdHms(2025, 5, 2).GetSalaryRate());
+            Assert.Equal(3, Solar.FromYmdHms(2026, 5, 2).GetSalaryRate());
+            Assert.Equal(2, Solar.FromYmdHms(2026, 2, 15).GetSalaryRate());
+            Assert.Equal(2, Solar.FromYmdHms(2026, 2, 20).GetSalaryRate());
+            Assert.Equal(2, Solar.FromYmdHms(2026, 5, 3).GetSalaryRate());
+            Assert.Equal(1, Solar.FromYmdHms(2024, 2, 9).GetSalaryRate());
+            Assert.Equal(2, Solar.FromYmdHms(2024, 5, 2).GetSalaryRate());
+        }
     }
 }

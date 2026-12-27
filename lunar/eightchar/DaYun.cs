@@ -104,12 +104,12 @@ namespace Lunar.EightChar
         /// <summary>
         /// 旬
         /// </summary>
-        public string Xun => LunarUtil.GetXun(GanZhi);
+        public string Xun => Index < 1 ? "" : LunarUtil.GetXun(GanZhi);
         
         /// <summary>
         /// 旬空(空亡)
         /// </summary>
-        public string XunKong => LunarUtil.GetXunKong(GanZhi);
+        public string XunKong => Index < 1 ? "" : LunarUtil.GetXunKong(GanZhi);
 
         /// <summary>
         /// 获取流年
