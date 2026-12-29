@@ -315,15 +315,22 @@ namespace Lunar
 
                             // 验证一下
                             var solar = FromYmdHms(solarTime.Year, solarTime.Month, solarTime.Day, hour, mi, s);
-                            if (d == 30)
-                            {
-                                solar = solar.NextHour(-1);
-                            }
                             var lunar = solar.Lunar;
                             var dgz = (2 == sect) ? lunar.DayInGanZhiExact2 : lunar.DayInGanZhiExact;
-                            if (lunar.YearInGanZhiExact.Equals(yearGanZhi) &&
+                            var matched = lunar.YearInGanZhiExact.Equals(yearGanZhi) &&
                                 lunar.MonthInGanZhiExact.Equals(monthGanZhi) && dgz.Equals(dayGanZhi) &&
-                                lunar.TimeInGanZhi.Equals(timeGanZhi))
+                                lunar.TimeInGanZhi.Equals(timeGanZhi);
+                            if (!matched && d >= 29)
+                            {
+                                // 下一节令当天(两节令相隔29至32天)，整点可能已过节令，往前推1小时再验证
+                                solar = solar.NextHour(-1);
+                                lunar = solar.Lunar;
+                                dgz = (2 == sect) ? lunar.DayInGanZhiExact2 : lunar.DayInGanZhiExact;
+                                matched = lunar.YearInGanZhiExact.Equals(yearGanZhi) &&
+                                    lunar.MonthInGanZhiExact.Equals(monthGanZhi) && dgz.Equals(dayGanZhi) &&
+                                    lunar.TimeInGanZhi.Equals(timeGanZhi);
+                            }
+                            if (matched)
                             {
                                 l.Add(solar);
                             }

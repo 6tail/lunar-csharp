@@ -94,13 +94,9 @@ namespace Lunar
         public List<SolarWeek> GetWeeks(int start) {
             var l = new List<SolarWeek>();
             var week = SolarWeek.FromYmd(Year, Month, 1, start);
-            while (true) {
+            while (week.Year == Year && week.Month == Month) {
                 l.Add(week);
-                week = week.Next(1, false);
-                var firstDay = week.FirstDay;
-                if (firstDay.Year > Year || firstDay.Month > Month) {
-                    break;
-                }
+                week = week.Next(1, true);
             }
             return l;
         }

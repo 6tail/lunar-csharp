@@ -460,5 +460,14 @@ namespace test
 
             Assert.Equal(expected, actual);
         }
+
+        [Fact]
+        public void Test20()
+        {
+            Assert.Equal(new List<string> { "2015-03-06 00:00:00" }, Solar.FromBaZi("乙未", "戊寅", "辛巳", "戊子", 2, 2000).Select(s => s.YmdHms).ToList());
+            Assert.Equal(new List<string> { "2015-05-06 03:00:00" }, Solar.FromBaZi("乙未", "庚辰", "壬午", "壬寅", 1, 2000).Select(s => s.YmdHms).ToList());
+            Assert.Equal(new List<string> { "2015-05-06 03:00:00" }, Solar.FromBaZi("乙未", "庚辰", "壬午", "壬寅", 2, 2000).Select(s => s.YmdHms).ToList());
+            Assert.Equal(new List<string> { "2015-05-06 04:00:00" }, Solar.FromBaZi("乙未", "辛巳", "壬午", "壬寅", 2, 2000).Select(s => s.YmdHms).ToList());
+        }
     }
 }

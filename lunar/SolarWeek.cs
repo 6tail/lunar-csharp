@@ -99,7 +99,12 @@ namespace Lunar
                 {
                     offset += 7;
                 }
-                return (int)Math.Ceiling((Day + offset) * 1D / 7);
+                var day = Day;
+                if (1582 == Year && 10 == Month && day >= 15)
+                {
+                    day -= 10;
+                }
+                return (int)Math.Ceiling((day + offset) * 1D / 7);
             }
         }
 
@@ -170,7 +175,8 @@ namespace Lunar
                             }
                             else
                             {
-                                solar = Solar.FromYmdHms(week.Year, week.Month, SolarUtil.GetDaysOfMonth(week.Year, week.Month));
+                                var days = SolarUtil.GetDaysOfMonth(week.Year, week.Month);
+                                solar = Solar.FromYmdHms(week.Year, week.Month, 1).Next(days - 1);
                                 week = new SolarWeek(solar.Year, solar.Month, solar.Day, Start);
                             }
                         }
